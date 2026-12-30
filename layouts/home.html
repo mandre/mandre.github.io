@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $paginator := .Paginate (partial "posts.html" .) }}
+<div class="posts">
+  {{ range $paginator.Pages }}
+    <div class="post">
+      <h1 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+      <span class="post-date">
+        {{ .Date.Format "02 Jan 2006" }}
+        {{ partial "post-tags.html" .Params.tags }}
+      </span>
+      {{ .Content }}
+    </div>
+  {{ end }}
+</div>
+<nav class="pagination" aria-label="Post pages">
+  {{ with $paginator.Next }}
+    <a class="pagination-item older" href="{{ .URL }}">Older</a>
+  {{ else }}
+    <span class="pagination-item older">Older</span>
+  {{ end }}
+  {{ with $paginator.Prev }}
+    <a class="pagination-item newer" href="{{ .URL }}">Newer</a>
+  {{ else }}
+    <span class="pagination-item newer">Newer</span>
+  {{ end }}
+</nav>
+{{ end }}

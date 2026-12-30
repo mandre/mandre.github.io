@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ $posts := partial "posts.html" . }}
+<h1>Tags</h1>
+<section id="archive">
+  {{ range partial "tags.html" $posts }}
+    <h2 id="{{ . | anchorize }}">{{ . }}</h2>
+    {{ partial "post-table.html" (where $posts "Params.tags" "intersect" (slice .)) }}
+  {{ end }}
+</section>
+{{ end }}

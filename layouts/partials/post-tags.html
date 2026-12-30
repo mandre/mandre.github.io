@@ -1,0 +1,3 @@
+{{ range . }}
+  <a href="{{ "tags.html" | relURL }}#{{ . | anchorize }}" class="post-tag">{{ . }}</a>
+{{ end }}
