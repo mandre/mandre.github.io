@@ -1,0 +1,7 @@
+{{- $tags := slice -}}
+{{- range . -}}
+  {{- with .Params.tags -}}
+    {{- $tags = $tags | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort (uniq $tags)) -}}

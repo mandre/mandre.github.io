@@ -1,0 +1,27 @@
+<input type="checkbox" class="sidebar-checkbox" id="sidebar-checkbox">
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-desc" id="description"></div>
+  <nav class="sidebar-nav" aria-label="Main navigation">
+    <a class="sidebar-nav-item{{ if .IsHome }} active{{ end }}" href="{{ site.Home.RelPermalink }}">Home</a>
+    {{ range slice "/archives" "/about" }}
+      {{ with site.GetPage . }}
+        <a class="sidebar-nav-item{{ if eq $.RelPermalink .RelPermalink }} active{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ end }}
+    {{ end }}
+  </nav>
+  <div class="social_buttons">
+    <p>
+      <a href="https://github.com/mandre/" aria-label="GitHub"><i class="fa fa-github fa-2x" aria-hidden="true"></i></a>
+      &ensp;
+      <a href="{{ "atom.xml" | relURL }}" aria-label="Atom feed"><i class="fa fa-rss fa-2x" aria-hidden="true"></i></a>
+      &ensp;
+      <a href="mailto:martin.andre@gmail.com" aria-label="Email"><i class="fa fa-envelope fa-2x" aria-hidden="true"></i></a>
+    </p>
+  </div>
+  <div class="license">
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+      <img src="{{ "public/images/cc_by-sa.png" | relURL }}" alt="Attribution-ShareAlike CC BY-SA">
+    </a>
+  </div>
+</div>
+<script src="{{ "public/js/docker-name-generator.js" | relURL }}"></script>

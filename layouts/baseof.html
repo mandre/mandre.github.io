@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <link rel="stylesheet" href="{{ "public/css/poole.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "public/css/syntax.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "public/css/lanyon.css" | relURL }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Serif:400,400italic,700%7CPT+Sans:400">
+  <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ "public/apple-touch-icon-precomposed.png" | relURL }}">
+  <link rel="shortcut icon" href="{{ "public/favicon.ico" | relURL }}">
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="{{ "atom.xml" | relURL }}">
+  <script src="https://use.fontawesome.com/f9165245af.js"></script>
+</head>
+<body>
+  {{ partial "sidebar.html" . }}
+  <div class="wrap">
+    <div class="masthead">
+      <div class="container">
+        <h3 class="masthead-title">
+          <a href="{{ site.Home.RelPermalink }}" title="Home">{{ site.Title }}</a>
+          <small>{{ site.Params.tagline }}</small>
+        </h3>
+      </div>
+    </div>
+    <main class="container content">
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  <label for="sidebar-checkbox" class="sidebar-toggle" aria-label="Toggle navigation"></label>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.sidebar-toggle');
+      const sidebar = document.getElementById('sidebar');
+      const checkbox = document.getElementById('sidebar-checkbox');
+      document.addEventListener('click', ({target}) => {
+        if (target !== checkbox && !toggle.contains(target) && !sidebar.contains(target)) {
+          checkbox.checked = false;
+        }
+      });
+    })();
+  </script>
+  {{ if hugo.IsProduction }}{{ partial "analytics.html" . }}{{ end }}
+</body>
+</html>

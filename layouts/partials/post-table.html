@@ -1,0 +1,10 @@
+<table>
+  <tbody>
+  {{ range . }}
+    <tr>
+      <td width="25%"><span class="post-date-archive">{{ .Date.Format "02 Jan 2006" }}</span></td>
+      <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+    </tr>
+  {{ end }}
+  </tbody>
+</table>

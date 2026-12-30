@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ $posts := partial "posts.html" . }}
+<h1>Archives</h1>
+{{ partial "post-tags.html" (partial "tags.html" $posts) }}
+<section id="archive">
+  {{ range $posts.GroupByDate "2006" }}
+    <h3>{{ .Key }}</h3>
+    {{ partial "post-table.html" .Pages }}
+  {{ end }}
+</section>
+{{ end }}

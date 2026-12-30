@@ -1,7 +1,9 @@
-# Ignore docs files
-_gh_pages
-_site
-.ruby-version
+# Hugo output and build lock
+/_site/
+/.hugo_build.lock
+
+# Legacy local Ruby version file
+/.ruby-version
 
 # Numerous always-ignore extensions
 *.diff
